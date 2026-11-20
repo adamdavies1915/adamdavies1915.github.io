@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bike Easy | Inclusive Board Scoring Matrix</title>
+<meta name="description" content="A public, privacy-conscious preview of Bike Easy's inclusive board recruitment scoring rubric and interview guide.">
+<style>
+:root{--navy:#14313d;--teal:#17685f;--mint:#e7f3ed;--cream:#faf9f5;--ink:#213942;--muted:#536c70;--border:#d6e2df;--white:#fff;--amber:#fff1d5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:32px 20px 36px}header .wrap{max-width:1080px;margin:auto}header h1{font-size:clamp(26px,4vw,39px);line-height:1.15;margin:8px 0 14px}
+.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:#c1dfd7}.intro{max-width:700px;color:#d9e8e7;margin:0}
+main{max-width:1080px;margin:0 auto;padding:26px 20px 72px}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tab{border:1px solid var(--border);border-radius:12px;background:white;padding:10px 15px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:white}.pane[hidden]{display:none}
+.panel{background:white;border:1px solid var(--border);border-radius:17px;padding:24px;margin:0 0 17px;box-shadow:0 2px 12px #1b46470b}
+h2{font-size:25px;margin:0 0 8px;line-height:1.2}h3{font-size:19px;margin:0 0 7px}p{margin:5px 0 13px}
+.muted{color:var(--muted)}.small{font-size:13px}.alert{padding:14px 16px;background:var(--mint);border-radius:11px;border-left:4px solid var(--teal);margin:15px 0}
+.warn{padding:12px 15px;background:var(--amber);border-radius:11px;margin:15px 0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:18px 0}.metric{border:1px solid var(--border);border-radius:12px;padding:14px;background:#f8fbfa}
+.metric b{font-size:28px;display:block;line-height:1.2;color:var(--teal)}.metric span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:720px){.grid{grid-template-columns:1fr}.panel{padding:16px}}
+label{font-weight:700;display:block;margin-bottom:5px}input,textarea,select{width:100%;border:1px solid #b4c6c1;padding:10px 12px;border-radius:9px;color:var(--ink);background:white;font:inherit}textarea{min-height:72px;resize:vertical}
+button.primary{border:0;border-radius:10px;background:var(--teal);color:white;font-weight:700;font:inherit;padding:10px 17px;cursor:pointer}button.secondary{border:1px solid var(--teal);border-radius:10px;color:var(--teal);background:white;font:inherit;padding:10px 17px;cursor:pointer}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.criterion{border-top:1px solid var(--border);padding:18px 0}.criterion:last-child{padding-bottom:0}
+.criterion-head{display:flex;gap:14px;justify-content:space-between;align-items:center}.criterion-head h3{margin:0}.weight{color:var(--teal);font-weight:800;white-space:nowrap}
+.criterion .choices{display:grid;grid-template-columns:1fr 1.5fr;gap:13px;margin:13px 0}@media(max-width:700px){.criterion .choices{grid-template-columns:1fr}}
+details{margin:12px 0;background:#f6f9f7;border-radius:10px;padding:11px 13px}summary{cursor:pointer;font-weight:700}
+ul,ol{margin-top:6px;padding-left:25px}li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px;border:1px solid var(--border);vertical-align:top;text-align:left}th{background:var(--mint);font-size:13px}
+.scroll{overflow:auto}footer{font-size:12px;color:var(--muted);text-align:center;margin:30px auto}
+#total{font-size:35px;color:var(--teal);font-weight:800}#score-state{color:var(--muted);font-size:14px}
+a{color:var(--teal)}.pill{display:inline-block;border-radius:999px;border:1px solid #618c89;padding:3px 9px;color:#deefec;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Bike Easy · Board Recruitment Toolkit</div><h1>Inclusive Board Scoring Matrix</h1><p class="intro">A clear, evidence-based way to evaluate potential board members without rewarding wealth, résumés, prior board seats, or polished interview performance.</p><p><span class="pill">Blank template · No applicant information published</span></p></div></header>
+<main>
+<div class="tabs" role="tablist" aria-label="Scoring toolkit sections">
+<button class="tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" data-tab="overview">Start here</button>
+<button class="tab" role="tab" id="tab-score" aria-controls="score" aria-selected="false" data-tab="score">Score a candidate</button>
+<button class="tab" role="tab" id="tab-rubric" aria-controls="rubric" aria-selected="false" data-tab="rubric">Full rubric</button>
+<button class="tab" role="tab" id="tab-interview" aria-controls="interview" aria-selected="false" data-tab="interview">Interview guide</button>
+</div>
+<section class="pane" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+<div class="panel"><h2>How the process works</h2><p>Use the short application to invite expressions of interest, then offer a structured conversation. Reviewers independently score examples and evidence gathered during that conversation. The committee discusses the whole candidate pool and records an evidence-based decision.</p>
+<div class="metrics"><div class="metric"><b>5</b><span>Assessment dimensions</span></div><div class="metric"><b>1–4</b><span>Evidence-based rating scale</span></div><div class="metric"><b>100</b><span>Maximum weighted score</span></div></div>
+<div class="alert"><b>Important:</b> This page is a public copy of the scoring guidance, not a candidate database. Your entries are processed in your browser only and are not submitted to Bike Easy. Download any work before leaving or refreshing.</div>
+<h3>Fair-review commitments</h3><ul>
+<li>Community knowledge, caregiving, volunteering and informal leadership are meaningful experience.</li>
+<li>No points for personal financial capacity, professional titles, formal education or previous board membership.</li>
+<li>Do not score identity or protected characteristics. Track recruitment reach separately and carefully.</li>
+<li>Access needs, childcare, transportation and flexible scheduling are not negative signals.</li>
+<li>Do not assign an overall score if the interview did not address every criterion. Ask a follow-up.</li>
+<li>Use scores to structure a discussion, not as automatic cutoffs or a vote.</li>
+</ul></div>
+<div class="panel"><h2>Assessment weights</h2><div class="scroll"><table><thead><tr><th>Dimension</th><th>Weight</th><th>What matters</th></tr></thead><tbody id="weights-body"></tbody></table></div><div class="warn">This template is intended for assessment after an interview. The shorter public recruiting form should not be used as a writing test.</div></div>
+<div class="panel"><h2>What is in the companion Excel workbook?</h2><p>Six tabs: <b>Start Here, Reviewer Scores, Rubric, Interview Guide, Consensus, and Outreach.</b> The spreadsheet supports multiple reviewers and keeps a separate decision log and recruitment outreach tracker.</p><p class="muted small">For the working file, use the Excel workbook supplied alongside this published link. Do not publish a version containing applicant names or interview notes.</p></div>
+</section>
+<section class="pane" id="score" role="tabpanel" aria-labelledby="tab-score" hidden>
+<div class="panel"><h2>Independent reviewer worksheet</h2><p class="muted">Fill this in after a consistent conversation. You can leave questions unrated if there's not enough information.</p>
+<div class="grid"><div><label for="candidate">Candidate ID (not required)</label><input id="candidate" autocomplete="off" placeholder="e.g., C-001"></div><div><label for="reviewer">Reviewer name</label><input id="reviewer" autocomplete="off" placeholder="Reviewer name"></div></div>
+<div id="criteria-inputs"></div>
+<div class="grid"><div><label for="strengths">Strengths and evidence</label><textarea id="strengths" placeholder="Specific examples, not general impressions"></textarea></div><div><label for="followup">Follow-up questions</label><textarea id="followup" placeholder="What should we learn more about?"></textarea></div></div>
+<div class="grid"><div><label for="recommendation">Reviewer recommendation</label><select id="recommendation"><option value="">Not selected</option><option>Advance</option><option>Discuss together</option><option>More information</option><option>Explore another role</option><option>Do not advance</option></select></div><div><label for="reasoning">Reasoning</label><textarea id="reasoning" placeholder="Ground your recommendation in observed evidence"></textarea></div></div>
+<div class="alert"><div>Weighted score</div><div id="total" aria-live="polite">—</div><div id="score-state">Rate all five criteria to calculate a total; otherwise leave the result blank.</div></div>
+<div class="actions"><button class="primary" id="download-csv">Download review as CSV</button><button class="secondary" id="copy-summary">Copy summary</button><button class="secondary" id="clear">Clear entries</button></div>
+<p class="muted small">Privacy: this static page does not transmit the names, scores, or notes you type. Save your CSV locally if you want to keep them.</p>
+</div></section>
+<section class="pane" id="rubric" role="tabpanel" aria-labelledby="tab-rubric" hidden><div class="panel"><h2>Scoring anchors</h2><p>Use a consistent four-point scale: <b>1</b> limited evidence; <b>2</b> emerging evidence; <b>3</b> clear evidence; <b>4</b> particularly strong, grounded evidence. Blank means not assessed.</p><div id="rubric-content"></div></div></section>
+<section class="pane" id="interview" role="tabpanel" aria-labelledby="tab-interview" hidden><div class="panel"><h2>Structured conversation guide</h2><p>Ask each candidate the same core questions and invite follow-ups. Focus on substance, not familiarity with nonprofit jargon.</p><ol id="interview-questions"></ol><div class="alert">After each conversation, reviewers record independent evidence first. If information is missing, ask rather than guessing. Sensitive support requests should not go into shared scoring notes.</div></div></section>
+<footer>Bike Easy board recruitment toolkit · Draft for committee review · Not an official live application or submission portal</footer>
+</main>
+<script>
+const criteria = [{"name":"Mission motivation","weight":25,"short":"Meaningful interest in safer, more accessible transportation","levels":["Cannot yet explain an interest in the mission, even after discussion.","Shares general interest or curiosity about safer transportation.","Offers a meaningful personal or community reason for supporting Bike Easy.","Connects the mission to specific local problems and shows thoughtful curiosity."],"counts":"Everyday travel, family safety, community advocacy, lived experience","avoid":"Membership tenure, cycling gear, sophisticated policy vocabulary"},{"name":"Community perspective","weight":25,"short":"Local knowledge, lived experience, insight beyond existing board perspectives","levels":["Has not yet offered a perspective that can be explored.","Offers an emerging personal or neighborhood perspective.","Links personal or community insight to a local transportation need.","Offers grounded insight and considers experiences beyond their own."],"counts":"Transit, walking, biking, disability access, neighborhoods, local institutions","avoid":"Neighborhood prestige, professional status, demographics as a score"},{"name":"Contribution & learning","weight":20,"short":"Ideas, helpful experience, and willingness to develop new skills","levels":["Cannot yet identify a possible contribution or learning interest.","Has at least one possible contribution or a genuine desire to learn.","Identifies realistic ways to help and shows willingness to build skills.","Offers examples of taking initiative, helping others, and learning through action."],"counts":"Volunteer work, caregiving, organizing, technical skills, outreach, events, fundraising","avoid":"Degree, income, job title, prior board seat, donation size"},{"name":"Collaboration & inclusion","weight":20,"short":"Listening, working through differences, making space for others","levels":["Shows limited willingness to engage other views or listen.","Expresses openness to working with people with different experiences.","Gives an example of listening, resolving issues, or working constructively.","Shows a strong example of navigating disagreement and involving others."],"counts":"Family, workplace, community, volunteer or informal team experiences","avoid":"Accent, extroversion, confidence, shared social circles"},{"name":"Follow-through & engagement","weight":10,"short":"Informed interest in board responsibilities and realistic participation","levels":["Does not currently express willingness to explore the role's responsibilities.","Is interested, but would benefit from more discussion about responsibilities.","Shows clear intent to participate and a realistic approach to commitments.","Gives a strong example of dependable follow-through and a workable plan."],"counts":"Keeping commitments anywhere, seeking clarity/support, organizing time","avoid":"Disability, caring duties, transport barriers, need for flexibility"}];
+const interviewQuestions = ["What drew you to making it easier and safer to get around Greater New Orleans?","What experiences or perspectives would you bring, from any part of your life?","Tell us about a time you helped people work together or solve a problem.","How would you approach a disagreement with another board member about priorities?","What kind of work would you enjoy learning about or contributing to?","Board members typically contribute 5–8 hours monthly. What questions do you have about that commitment?","Fundraising is a shared board responsibility, but experience and personal wealth aren't required. How might you support this work?","What would you like to ask us before deciding whether this role is for you?"];
+const E = (tag, attrs={}, txt="") => {const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==="className")e.className=v;else if(k==="htmlFor")e.htmlFor=v;else e.setAttribute(k,v)};if(txt)e.textContent=txt;return e};
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));document.querySelectorAll(".pane").forEach(p=>p.hidden=p.id!==btn.dataset.tab);}));
+const tbody=document.getElementById("weights-body");
+const inputs=document.getElementById("criteria-inputs");
+const anchors=document.getElementById("rubric-content");
+criteria.forEach((c,i)=>{
+ const row=E("tr");[c.name,c.weight+"%",c.short].forEach(v=>row.appendChild(E("td",{},v)));tbody.appendChild(row);
+ const wrap=E("div",{className:"criterion"});
+ const head=E("div",{className:"criterion-head"});head.appendChild(E("h3",{},c.name));head.appendChild(E("span",{className:"weight"},c.weight+"%"));wrap.appendChild(head);
+ wrap.appendChild(E("p",{className:"small muted"},c.short));
+ const fields=E("div",{className:"choices"});const rating=E("div");const label=E("label",{htmlFor:"s"+i},"Rating (1–4)");const sel=E("select",{id:"s"+i});sel.appendChild(E("option",{value:""},"Not assessed"));c.levels.forEach((level,j)=>sel.appendChild(E("option",{value:String(j+1)},(j+1)+" — "+level)));sel.addEventListener("change",recalc);rating.appendChild(label);rating.appendChild(sel);
+ const evidence=E("div");evidence.appendChild(E("label",{htmlFor:"e"+i},"Evidence or example"));evidence.appendChild(E("textarea",{id:"e"+i,placeholder:"What specific evidence supports this rating?"}));fields.appendChild(rating);fields.appendChild(evidence);wrap.appendChild(fields);
+ inputs.appendChild(wrap);
+ const card=E("div",{className:"criterion"});const h=E("div",{className:"criterion-head"});h.appendChild(E("h3",{},c.name));h.appendChild(E("span",{className:"weight"},c.weight+"%"));card.appendChild(h);
+ const ol=E("ol");c.levels.forEach(level=>ol.appendChild(E("li",{},level)));card.appendChild(ol);
+ card.appendChild(E("p",{className:"small"},"Evidence that counts: "+c.counts));
+ card.appendChild(E("p",{className:"small muted"},"Do not use as a proxy: "+c.avoid));
+ anchors.appendChild(card);
+});
+const interview=document.getElementById("interview-questions");interviewQuestions.forEach(q=>interview.appendChild(E("li",{},q)));
+function scores(){return criteria.map((_,i)=>document.getElementById("s"+i).value);}
+function recalc(){const v=scores();const complete=v.every(Boolean);const total=complete?v.reduce((sum,s,i)=>sum+Number(s)*criteria[i].weight/4,0):null;document.getElementById("total").textContent=complete?total.toFixed(1)+" / 100":"—";document.getElementById("score-state").textContent=complete?"Use the score for discussion; there is no automatic passing threshold.":"Rate all five criteria to calculate a total; otherwise leave it blank.";return total}
+function value(id){return document.getElementById(id).value}
+function summary(){const total=recalc();return ["Bike Easy — Independent Reviewer Score","Candidate ID: "+value("candidate"),"Reviewer: "+value("reviewer"),...criteria.map((c,i)=>c.name+" ("+c.weight+"%): "+(value("s"+i)||"Not assessed")+"/4; Evidence: "+value("e"+i)),"Weighted score: "+(total===null?"Not assessed":total.toFixed(1)+"/100"),"Strengths: "+value("strengths"),"Follow-up: "+value("followup"),"Recommendation: "+value("recommendation"),"Reasoning: "+value("reasoning")].join("\n")}
+function csvCell(s){return '"'+String(s??"").replaceAll('"','""')+'"'}
+document.getElementById("download-csv").addEventListener("click",()=>{
+ const total=recalc();const headers=["Candidate ID","Reviewer",...criteria.map(c=>c.name+" ("+c.weight+"%)"),"Weighted /100",...criteria.map(c=>c.name+" evidence"),"Strengths","Follow-up","Recommendation","Reasoning"];
+ const values=[value("candidate"),value("reviewer"),...scores(),total===null?"":total.toFixed(1),...criteria.map((_,i)=>value("e"+i)),value("strengths"),value("followup"),value("recommendation"),value("reasoning")];
+ const blob=new Blob([headers.map(csvCell).join(",")+"\r\n"+values.map(csvCell).join(",")+"\r\n"],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=E("a",{href:url,download:"Bike_Easy_Reviewer_Score.csv"});document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+document.getElementById("copy-summary").addEventListener("click",async()=>{const txt=summary();try{await navigator.clipboard.writeText(txt);alert("Summary copied.")}catch{alert("Clipboard permission is unavailable. Download the CSV instead.")}});
+document.getElementById("clear").addEventListener("click",()=>{if(!confirm("Clear all scores and notes in this browser?"))return;document.querySelectorAll("#score input,#score textarea,#score select").forEach(x=>x.value="");recalc()});
+recalc();
+</script></body></html>
