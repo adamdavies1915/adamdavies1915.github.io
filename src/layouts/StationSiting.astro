@@ -1,0 +1,234 @@
+---
+interface Props {
+  frontmatter: { page: 'study' | 'routes'; title: string; description: string };
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { frontmatter, headings } = Astro.props;
+const { page, title, description } = frontmatter;
+const root = '/blue-bikes-station-siting/';
+const isStudy = page === 'study';
+const routePage = root + 'bike-streets/';
+const canonical = new URL(isStudy ? root : routePage, Astro.site);
+const figure = isStudy
+  ? {
+      file: 'survey-map',
+      caption: 'The Phase 1 survey sites',
+      alt: 'Twelve candidate locations in Central City, Hoffman Triangle, and Broadmoor, with nearby active Blue Bikes hubs.',
+      height: 709,
+    }
+  : {
+      file: 'bike-streets-field-map',
+      caption: 'Rides from Washington & S. Dorgenois',
+      alt: 'Routes to the Playspot and Napoleon at South Galvez, and the First Street crossing on the route to A.L. Davis Park.',
+      height: 643,
+    };
+const fileBase = root + figure.file;
+const downloads = [
+  { path: 'survey-sites.geojson', title: 'Survey sites and access', detail: '12 candidate points with walking and riding metrics', format: 'GeoJSON' },
+  { path: 'block-access.csv', title: 'Walking distances by block', detail: '516 Census blocks, occupied homes, and primary jobs', format: 'CSV' },
+  { path: 'bike-streets-routes.csv', title: 'Directional bike routes', detail: '58 itineraries with travel times and live directions', format: 'CSV' },
+  { path: 'bike-streets-segments.geojson', title: 'Bike route segments', detail: '711 line features with network and walk-your-bike flags', format: 'GeoJSON' },
+];
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#103c3e" />
+    <title>{title} | Adam Davies</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(fileBase + '.png', Astro.site)} />
+    <meta property="og:image:alt" content={figure.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;550;650;750&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the study</a>
+    <header class="masthead">
+      <div class="container topbar">
+        <a href="/" class="site-name">adamdavies.dev</a>
+        <nav aria-label="Research navigation">
+          <a href={root} aria-current={isStudy ? 'page' : undefined}>Station study</a>
+          <a href={routePage} aria-current={isStudy ? undefined : 'page'}>Bike Streets</a>
+          <a href="#data-files">GIS downloads</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <div class="container hero">
+          <div>
+            <p class="place">New Orleans <span aria-hidden="true">/</span> Phase 1</p>
+            <h1>{title}</h1>
+            <p class="lead">{description}</p>
+            <div class="hero-links">
+              <a class="primary" href={isStudy ? '#what-each-location-adds' : '#results-for-all-12-survey-pins'}>{isStudy ? 'Compare the 12 sites' : 'Compare the routes'} <span aria-hidden="true">↓</span></a>
+              <a href={isStudy ? '#the-questionnaires-define-a-small-study-area' : '#one-crossing-to-inspect-with-residents'}>{isStudy ? 'Neighborhood questionnaires' : 'The Claiborne crossing'}</a>
+            </div>
+          </div>
+          <figure>
+            <a class="map-link" href={fileBase + '.png'}>
+              <img src={fileBase + '.webp'} width="1120" height={figure.height} alt={figure.alt} fetchpriority="high" />
+            </a>
+            <figcaption><span>{figure.caption}</span><a href={fileBase + '.png'}>Full-size map</a></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="container reading-grid">
+        <aside>
+          <div class="aside-inner">
+            <p class="meta">Independent research<br /><time datetime="2026-12-09">December 9, 2026</time></p>
+            <nav aria-label="Sections" class="section-nav">
+              <p>On this page</p>
+              <ul>
+                {sections.map(({ slug, text }) => <li><a href={'#' + slug}>{text}</a></li>)}
+                <li><a href="#data-files">GIS downloads</a></li>
+              </ul>
+            </nav>
+          </div>
+        </aside>
+        <div class="content">
+          <article aria-label={title}><slot /></article>
+          <section id="data-files" class="downloads" aria-labelledby="download-title">
+            <h2 id="download-title">GIS downloads</h2>
+            <ul>
+              {downloads.map(({ path, title, detail, format }) => (
+                <li><a href={root + path} download={path}>
+                  <span><strong>{title}</strong><small>{detail}</small></span>
+                  <span class="format">{format} <span aria-hidden="true">↓</span></span>
+                </a></li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="container foot">
+        <span>Independent, AI-assisted analysis of public data.</span>
+        <a href={isStudy ? routePage : root}>{isStudy ? 'Read the Bike Streets route study' : 'Read the station siting study'} <span aria-hidden="true">→</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light;
+    --ink: #173638;
+    --muted: #4c6262;
+    --teal: #006962;
+    --deep: #103c3e;
+    --paper: #faf9f4;
+    --line: #d2dcd5;
+    --sans: Inter, system-ui, sans-serif;
+    --display: 'Space Grotesk', Inter, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.65 var(--sans); }
+  a { color: var(--teal); text-decoration-thickness: .08em; text-underline-offset: .19em; }
+  a:hover { text-decoration-thickness: .16em; }
+  :focus-visible { outline: 3px solid #ae530b; outline-offset: 4px; }
+  .skip { position: absolute; z-index: 1; top: .5rem; left: .5rem; transform: translateY(-175%); padding: .5rem .9rem; background: white; }
+  .skip:focus { transform: none; }
+  .container { width: min(78rem, calc(100% - 5rem)); margin-inline: auto; }
+  .masthead { color: white; background: var(--deep); }
+  .topbar, .foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .topbar { min-height: 3.7rem; }
+  .masthead a { color: #e7f5ed; text-decoration: none; }
+  .site-name { font: 650 1.12rem var(--display); letter-spacing: -.035em; }
+  .topbar nav, .hero-links { display: flex; align-items: center; flex-wrap: wrap; gap: 1.45rem; }
+  .topbar nav a { font-size: .9rem; padding-block: .35rem; }
+  .topbar nav a:hover, .topbar nav a[aria-current] { text-decoration: underline; text-underline-offset: .4rem; }
+  .intro { background: #e9f0e9; border-bottom: 1px solid var(--line); }
+  .hero { display: grid; grid-template-columns: 0.83fr 1.17fr; align-items: center; gap: clamp(1.75rem, 4vw, 4rem); padding-block: clamp(2rem, 4vw, 3.75rem); }
+  .place { margin: 0 0 1.1rem; font-size: .79rem; text-transform: uppercase; font-weight: 750; letter-spacing: .1em; color: #315951; }
+  .place span { padding-inline: .45em; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; color: var(--ink); }
+  h1 { max-width: 15ch; font-size: clamp(2.55rem, 4.35vw, 4.1rem); letter-spacing: -.063em; line-height: 1.035; }
+  .lead { margin: 1.25rem 0 1.5rem; max-width: 46ch; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; }
+  .hero-links { gap: .85rem 1.25rem; font-size: .9rem; font-weight: 650; }
+  .primary { color: white; background: var(--deep); padding: .62rem .95rem; border-radius: .25rem; text-decoration: none; }
+  .primary:hover { background: var(--teal); }
+  .primary span { margin-inline-start: .32em; }
+  figure { margin: 0; min-width: 0; }
+  .map-link { display: block; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #c1d0c6; background: white; }
+  figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; margin-top: .55rem; color: var(--muted); font-size: .79rem; }
+  .reading-grid { display: grid; grid-template-columns: minmax(9.5rem, 13rem) minmax(0, 1fr); gap: clamp(2rem, 5.5vw, 5.5rem); padding-block: clamp(2.25rem, 4vw, 4rem); }
+  .aside-inner { position: sticky; top: 1.5rem; }
+  .meta { margin: 0; color: var(--muted); font-size: .87rem; }
+  .section-nav { border-top: 1px solid var(--line); margin-top: 1.45rem; padding-top: 1rem; }
+  .section-nav p { margin: 0 0 .5rem; font-weight: 750; }
+  .section-nav ul, .downloads ul { margin: 0; padding: 0; list-style: none; }
+  .section-nav li { margin: .44rem 0; font-size: .88rem; line-height: 1.4; }
+  .section-nav a { color: var(--muted); text-decoration: none; }
+  .section-nav a:hover { text-decoration: underline; }
+  .content { min-width: 0; }
+  h2 { font-size: clamp(1.6rem, 2.65vw, 2.4rem); line-height: 1.14; letter-spacing: -.046em; }
+  h3 { font-size: 1.37rem; line-height: 1.25; letter-spacing: -.023em; }
+  article h2:not(:first-child), .downloads { border-top: 1px solid var(--line); margin-top: 2.6rem; padding-top: 2rem; }
+  article h3 { margin-top: 1.8rem; }
+  article p, article ul, article ol { max-width: 78ch; margin: .85rem 0 1.2rem; }
+  article li + li { margin-top: .55rem; }
+  article ul, article ol { padding-left: 1.45rem; }
+  article a { overflow-wrap: anywhere; }
+  .table-scroll { overflow-x: auto; margin: 1.2rem 0 1.6rem; border-block: 1px solid #aec3b9; }
+  table { width: 100%; min-width: 39rem; border-collapse: collapse; font-size: .91rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  th, td { padding: .67rem .72rem; vertical-align: top; }
+  th { background: #e6eee8; color: #1b4742; font-weight: 700; }
+  th:not([align]), td:not([align]) { text-align: left; }
+  tr + tr { border-top: 1px solid var(--line); }
+  tbody tr:nth-child(even) { background: #f0f3ec; }
+  pre { max-width: 100%; overflow: auto; padding: 1rem; border-radius: .3rem; white-space: pre; }
+  :not(pre) > code { overflow-wrap: anywhere; color: #17554e; background: #e8eee8; padding: .08rem .25rem; }
+  .downloads ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.5rem; margin-top: 1rem; }
+  .downloads li { border-top: 1px solid var(--line); }
+  .downloads a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .8rem 0; text-decoration: none; }
+  .downloads strong { text-decoration: underline; text-underline-offset: .2em; }
+  .downloads small { display: block; font-size: .83rem; color: var(--muted); margin-top: .15rem; }
+  .format { font-size: .78rem; font-weight: 650; white-space: nowrap; }
+  footer { border-top: 1px solid var(--line); }
+  .foot { padding-block: 1.45rem; color: var(--muted); font-size: .85rem; }
+  @media (max-width: 60rem) {
+    .container { width: calc(100% - 3rem); }
+    .reading-grid { display: block; }
+    .aside-inner { position: static; }
+    .meta { margin-bottom: 1.2rem; }
+    .meta br { display: none; }
+    .meta time { margin-left: .7rem; }
+    .section-nav { display: none; }
+  }
+  @media (max-width: 44rem) {
+    .container { width: calc(100% - 2rem); }
+    .topbar { min-height: 3rem; flex-wrap: wrap; gap: .2rem .8rem; padding-block: .55rem; }
+    .topbar nav { gap: .8rem; }
+    .topbar nav a { font-size: .8rem; }
+    .hero { grid-template-columns: 1fr; gap: 1.6rem; }
+    h1 { max-width: 18ch; }
+    .reading-grid { padding-block: 1.8rem; }
+    .downloads ul { grid-template-columns: 1fr; gap: .2rem; }
+    .foot { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  }
+  @media print {
+    .masthead, .skip, .section-nav, .hero-links, .downloads, footer { display: none; }
+    .container { width: 100%; }
+    .intro, body { background: white; }
+    .hero, .reading-grid { display: block; padding-block: 1rem; }
+    figure { max-width: 38rem; margin-block: 1rem; }
+    .table-scroll { overflow: visible; }
+    table { min-width: 0; font-size: 9pt; }
+    h2, h3 { break-after: avoid; }
+  }
+</style>

@@ -1,0 +1,514 @@
+{
+  "type": "FeatureCollection",
+  "name": "Blue Krewe Phase 1 questionnaire sites",
+  "survey_map": "https://www.google.com/maps/d/viewer?mid=1srIhVxsICdho1zBy4xn_4KTVWo4DjXI",
+  "feed_snapshot_utc": "2026-12-09T06:17:14Z",
+  "network": "OpenStreetMap contributors, ODbL. BBBike New Orleans extract, December 5, 2026. Valhalla 3.9.3, pedestrian shortest.",
+  "method": "Each site compared individually with 98 active hubs. Incremental occupied housing units (2020) and primary workplace jobs (2023) use block internal points. Estimated households without vehicles use the 2020–24 ACS block-group rate. See https://adamdavies.dev/blue-bikes-station-siting/ for coverage and uncertainty.",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.0957065,
+          29.9413375
+        ]
+      },
+      "properties": {
+        "site_id": "C1",
+        "name": "Magnolia Marketplace",
+        "survey": "Central City",
+        "survey_role": "rated site",
+        "map_pin": "Magnolia Marketplace",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSdff25TMP3RfGZLq19iFd2d2a0Sxin2JAZnN72qmzeMxvgfvg/viewform",
+        "nearest_active_hub": "Lasalle at Louisiana",
+        "walk_to_hub_m": 768,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 54,
+        "new_primary_jobs_300m": 359,
+        "est_new_zero_vehicle_homes_300m": 11,
+        "new_occupied_homes_400m": 299,
+        "new_primary_jobs_400m": 417,
+        "est_new_zero_vehicle_homes_400m": 73,
+        "new_occupied_homes_600m": 551,
+        "new_primary_jobs_600m": 599,
+        "est_new_zero_vehicle_homes_600m": 141,
+        "bks_low_stress_line_m": 182,
+        "bks_more_traffic_line_m": 549,
+        "bks_active_hubs_in_15min_cells": 36,
+        "bks_to_davis_network_pct": 0,
+        "bks_to_davis_minutes": 3.8,
+        "bks_from_davis_network_pct": 0,
+        "bks_from_davis_minutes": 3.2,
+        "bks_to_upt_network_pct": 78.9,
+        "bks_to_upt_minutes": 12.5,
+        "bks_from_upt_network_pct": 81.6,
+        "bks_from_upt_minutes": 13.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.0872202,
+          29.9420443
+        ]
+      },
+      "properties": {
+        "site_id": "C2",
+        "name": "Mahalia Jackson Elementary School",
+        "survey": "Central City",
+        "survey_role": "rated site",
+        "map_pin": "Mahalia Jackson Elementary School",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSdff25TMP3RfGZLq19iFd2d2a0Sxin2JAZnN72qmzeMxvgfvg/viewform",
+        "nearest_active_hub": "Philip St. at Simon Bolivar Ave | Public Rack",
+        "walk_to_hub_m": 598,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 221,
+        "new_primary_jobs_300m": 7,
+        "est_new_zero_vehicle_homes_300m": 94,
+        "new_occupied_homes_400m": 498,
+        "new_primary_jobs_400m": 12,
+        "est_new_zero_vehicle_homes_400m": 198,
+        "new_occupied_homes_600m": 633,
+        "new_primary_jobs_600m": 117,
+        "est_new_zero_vehicle_homes_600m": 298,
+        "bks_low_stress_line_m": 86,
+        "bks_more_traffic_line_m": 16,
+        "bks_active_hubs_in_15min_cells": 55,
+        "bks_to_davis_network_pct": 54.5,
+        "bks_to_davis_minutes": 2.7,
+        "bks_from_davis_network_pct": 0,
+        "bks_from_davis_minutes": 3.4,
+        "bks_to_upt_network_pct": 81.1,
+        "bks_to_upt_minutes": 9.0,
+        "bks_from_upt_network_pct": 83.0,
+        "bks_from_upt_minutes": 10.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.0850756,
+          29.9375184
+        ]
+      },
+      "properties": {
+        "site_id": "C3",
+        "name": "Van McMurray Playground",
+        "survey": "Central City",
+        "survey_role": "rated site",
+        "map_pin": "Van McMurray Playground",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSdff25TMP3RfGZLq19iFd2d2a0Sxin2JAZnN72qmzeMxvgfvg/viewform",
+        "nearest_active_hub": "Philip St. at Simon Bolivar Ave | Public Rack",
+        "walk_to_hub_m": 186,
+        "inside_live_service_area": true,
+        "new_occupied_homes_300m": 22,
+        "new_primary_jobs_300m": 0,
+        "est_new_zero_vehicle_homes_300m": 6,
+        "new_occupied_homes_400m": 112,
+        "new_primary_jobs_400m": 15,
+        "est_new_zero_vehicle_homes_400m": 28,
+        "new_occupied_homes_600m": 0,
+        "new_primary_jobs_600m": 0,
+        "est_new_zero_vehicle_homes_600m": 0,
+        "bks_low_stress_line_m": 94,
+        "bks_more_traffic_line_m": 120,
+        "bks_active_hubs_in_15min_cells": 54,
+        "bks_to_davis_network_pct": 49.2,
+        "bks_to_davis_minutes": 3.0,
+        "bks_from_davis_network_pct": 41.7,
+        "bks_from_davis_minutes": 3.2,
+        "bks_to_upt_network_pct": 77.6,
+        "bks_to_upt_minutes": 9.1,
+        "bks_from_upt_network_pct": 79.5,
+        "bks_from_upt_minutes": 8.5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.0982878,
+          29.9463066
+        ]
+      },
+      "properties": {
+        "site_id": "H1",
+        "name": "Toledano & S. Galvez",
+        "survey": "Hoffman Triangle",
+        "survey_role": "rated site",
+        "map_pin": "Motivation Team Athletic Academy",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSf8A_LQ4kTCoLsZaPT7ywt-MZqfVcjhNcSJ2IEm2OgRJe-95A/viewform",
+        "nearest_active_hub": "Lasalle at Louisiana",
+        "walk_to_hub_m": 1321,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 38,
+        "new_primary_jobs_300m": 21,
+        "est_new_zero_vehicle_homes_300m": 19,
+        "new_occupied_homes_400m": 370,
+        "new_primary_jobs_400m": 25,
+        "est_new_zero_vehicle_homes_400m": 122,
+        "new_occupied_homes_600m": 933,
+        "new_primary_jobs_600m": 268,
+        "est_new_zero_vehicle_homes_600m": 300,
+        "bks_low_stress_line_m": 15,
+        "bks_more_traffic_line_m": 15,
+        "bks_active_hubs_in_15min_cells": 29,
+        "bks_to_davis_network_pct": 83.0,
+        "bks_to_davis_minutes": 6.9,
+        "bks_from_davis_network_pct": 28.4,
+        "bks_from_davis_minutes": 4.9,
+        "bks_to_upt_network_pct": 88.7,
+        "bks_to_upt_minutes": 14.6,
+        "bks_from_upt_network_pct": 92.9,
+        "bks_from_upt_minutes": 17.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.0996266,
+          29.9494851
+        ]
+      },
+      "properties": {
+        "site_id": "H2",
+        "name": "Washington & S. Dorgenois",
+        "survey": "Hoffman Triangle",
+        "survey_role": "rated site",
+        "map_pin": "Washington + Dorgenois",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSf8A_LQ4kTCoLsZaPT7ywt-MZqfVcjhNcSJ2IEm2OgRJe-95A/viewform",
+        "nearest_active_hub": "A.L. Davis Park",
+        "walk_to_hub_m": 1696,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 192,
+        "new_primary_jobs_300m": 222,
+        "est_new_zero_vehicle_homes_300m": 90,
+        "new_occupied_homes_400m": 376,
+        "new_primary_jobs_400m": 369,
+        "est_new_zero_vehicle_homes_400m": 135,
+        "new_occupied_homes_600m": 941,
+        "new_primary_jobs_600m": 409,
+        "est_new_zero_vehicle_homes_600m": 327,
+        "bks_low_stress_line_m": 8,
+        "bks_more_traffic_line_m": 176,
+        "bks_active_hubs_in_15min_cells": 31,
+        "bks_to_davis_network_pct": 90.6,
+        "bks_to_davis_minutes": 7.2,
+        "bks_from_davis_network_pct": 42.2,
+        "bks_from_davis_minutes": 5.7,
+        "bks_to_upt_network_pct": 92.6,
+        "bks_to_upt_minutes": 15.0,
+        "bks_from_upt_network_pct": 94.0,
+        "bks_from_upt_minutes": 18.3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.098226,
+          29.9491951
+        ]
+      },
+      "properties": {
+        "site_id": "H3",
+        "name": "S. Rocheblave & Fourth",
+        "survey": "Hoffman Triangle",
+        "survey_role": "rated site",
+        "map_pin": "S. Rocheblave + Fourth St",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSf8A_LQ4kTCoLsZaPT7ywt-MZqfVcjhNcSJ2IEm2OgRJe-95A/viewform",
+        "nearest_active_hub": "A.L. Davis Park",
+        "walk_to_hub_m": 1665,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 160,
+        "new_primary_jobs_300m": 183,
+        "est_new_zero_vehicle_homes_300m": 93,
+        "new_occupied_homes_400m": 272,
+        "new_primary_jobs_400m": 253,
+        "est_new_zero_vehicle_homes_400m": 157,
+        "new_occupied_homes_600m": 815,
+        "new_primary_jobs_600m": 431,
+        "est_new_zero_vehicle_homes_600m": 330,
+        "bks_low_stress_line_m": 105,
+        "bks_more_traffic_line_m": 237,
+        "bks_active_hubs_in_15min_cells": 31,
+        "bks_to_davis_network_pct": 85.9,
+        "bks_to_davis_minutes": 7.3,
+        "bks_from_davis_network_pct": 35.6,
+        "bks_from_davis_minutes": 5.8,
+        "bks_to_upt_network_pct": 90.0,
+        "bks_to_upt_minutes": 15.0,
+        "bks_from_upt_network_pct": 92.3,
+        "bks_from_upt_minutes": 18.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.0955109,
+          29.948634
+        ]
+      },
+      "properties": {
+        "site_id": "H4",
+        "name": "S. Miro & Second",
+        "survey": "Hoffman Triangle",
+        "survey_role": "rated site",
+        "map_pin": "Church Row - S. Miro and Second",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSf8A_LQ4kTCoLsZaPT7ywt-MZqfVcjhNcSJ2IEm2OgRJe-95A/viewform",
+        "nearest_active_hub": "A.L. Davis Park",
+        "walk_to_hub_m": 1462,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 186,
+        "new_primary_jobs_300m": 0,
+        "est_new_zero_vehicle_homes_300m": 96,
+        "new_occupied_homes_400m": 385,
+        "new_primary_jobs_400m": 0,
+        "est_new_zero_vehicle_homes_400m": 190,
+        "new_occupied_homes_600m": 845,
+        "new_primary_jobs_600m": 46,
+        "est_new_zero_vehicle_homes_600m": 387,
+        "bks_low_stress_line_m": 87,
+        "bks_more_traffic_line_m": 87,
+        "bks_active_hubs_in_15min_cells": 35,
+        "bks_to_davis_network_pct": 76.6,
+        "bks_to_davis_minutes": 5.5,
+        "bks_from_davis_network_pct": 34.6,
+        "bks_from_davis_minutes": 5.8,
+        "bks_to_upt_network_pct": 86.5,
+        "bks_to_upt_minutes": 13.3,
+        "bks_from_upt_network_pct": 0,
+        "bks_from_upt_minutes": 10.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.1038688,
+          29.9494224
+        ]
+      },
+      "properties": {
+        "site_id": "B1",
+        "name": "Broadmoor Playspot",
+        "survey": "Broadmoor",
+        "survey_role": "rated site",
+        "map_pin": "Broadmoor Playspot",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSf1Nq8glcnayZGNf6TIuT1VvXRLmCdvFPOh3mpEXcE3GfsxOg/viewform",
+        "nearest_active_hub": "Drexel Dr. & Broadway St",
+        "walk_to_hub_m": 1808,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 245,
+        "new_primary_jobs_300m": 45,
+        "est_new_zero_vehicle_homes_300m": 59,
+        "new_occupied_homes_400m": 420,
+        "new_primary_jobs_400m": 136,
+        "est_new_zero_vehicle_homes_400m": 94,
+        "new_occupied_homes_600m": 983,
+        "new_primary_jobs_600m": 438,
+        "est_new_zero_vehicle_homes_600m": 209,
+        "bks_low_stress_line_m": 128,
+        "bks_more_traffic_line_m": 23,
+        "bks_active_hubs_in_15min_cells": 27,
+        "bks_to_davis_network_pct": 83.0,
+        "bks_to_davis_minutes": 10.1,
+        "bks_from_davis_network_pct": 85.3,
+        "bks_from_davis_minutes": 9.1,
+        "bks_to_upt_network_pct": 87.8,
+        "bks_to_upt_minutes": 17.8,
+        "bks_from_upt_network_pct": 90.7,
+        "bks_from_upt_minutes": 19.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.1016918,
+          29.9471789
+        ]
+      },
+      "properties": {
+        "site_id": "B2",
+        "name": "Little General Taylor Park",
+        "survey": "Broadmoor",
+        "survey_role": "rated site",
+        "map_pin": "Little General Taylor Park",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSf1Nq8glcnayZGNf6TIuT1VvXRLmCdvFPOh3mpEXcE3GfsxOg/viewform",
+        "nearest_active_hub": "Lasalle at Louisiana",
+        "walk_to_hub_m": 1665,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 289,
+        "new_primary_jobs_300m": 67,
+        "est_new_zero_vehicle_homes_300m": 57,
+        "new_occupied_homes_400m": 461,
+        "new_primary_jobs_400m": 83,
+        "est_new_zero_vehicle_homes_400m": 94,
+        "new_occupied_homes_600m": 899,
+        "new_primary_jobs_600m": 347,
+        "est_new_zero_vehicle_homes_600m": 181,
+        "bks_low_stress_line_m": 10,
+        "bks_more_traffic_line_m": 277,
+        "bks_active_hubs_in_15min_cells": 29,
+        "bks_to_davis_network_pct": 89.6,
+        "bks_to_davis_minutes": 8.2,
+        "bks_from_davis_network_pct": 87.6,
+        "bks_from_davis_minutes": 7.5,
+        "bks_to_upt_network_pct": 91.9,
+        "bks_to_upt_minutes": 15.9,
+        "bks_from_upt_network_pct": 92.2,
+        "bks_from_upt_minutes": 17.3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.1023657,
+          29.9413451
+        ]
+      },
+      "properties": {
+        "site_id": "B3",
+        "name": "Hey! Café",
+        "survey": "Broadmoor",
+        "survey_role": "rated site",
+        "map_pin": "Hey Coffee",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSf1Nq8glcnayZGNf6TIuT1VvXRLmCdvFPOh3mpEXcE3GfsxOg/viewform",
+        "nearest_active_hub": "Lasalle at Louisiana",
+        "walk_to_hub_m": 1268,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 180,
+        "new_primary_jobs_300m": 99,
+        "est_new_zero_vehicle_homes_300m": 23,
+        "new_occupied_homes_400m": 290,
+        "new_primary_jobs_400m": 129,
+        "est_new_zero_vehicle_homes_400m": 36,
+        "new_occupied_homes_600m": 896,
+        "new_primary_jobs_600m": 984,
+        "est_new_zero_vehicle_homes_600m": 126,
+        "bks_low_stress_line_m": 6,
+        "bks_more_traffic_line_m": 166,
+        "bks_active_hubs_in_15min_cells": 29,
+        "bks_to_davis_network_pct": 76.4,
+        "bks_to_davis_minutes": 6.6,
+        "bks_from_davis_network_pct": 87.8,
+        "bks_from_davis_minutes": 5.8,
+        "bks_to_upt_network_pct": 92.6,
+        "bks_to_upt_minutes": 15.3,
+        "bks_from_upt_network_pct": 92.9,
+        "bks_from_upt_minutes": 15.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.1037032,
+          29.9448836
+        ]
+      },
+      "properties": {
+        "site_id": "B4",
+        "name": "Napoleon & S. Galvez",
+        "survey": "Broadmoor",
+        "survey_role": "rated site",
+        "map_pin": "Napoleoon ave + S. Galvez",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSf1Nq8glcnayZGNf6TIuT1VvXRLmCdvFPOh3mpEXcE3GfsxOg/viewform",
+        "nearest_active_hub": "Lasalle at Louisiana",
+        "walk_to_hub_m": 1682,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 191,
+        "new_primary_jobs_300m": 22,
+        "est_new_zero_vehicle_homes_300m": 22,
+        "new_occupied_homes_400m": 416,
+        "new_primary_jobs_400m": 25,
+        "est_new_zero_vehicle_homes_400m": 50,
+        "new_occupied_homes_600m": 1099,
+        "new_primary_jobs_600m": 121,
+        "est_new_zero_vehicle_homes_600m": 142,
+        "bks_low_stress_line_m": 2,
+        "bks_more_traffic_line_m": 396,
+        "bks_active_hubs_in_15min_cells": 29,
+        "bks_to_davis_network_pct": 90.9,
+        "bks_to_davis_minutes": 8.1,
+        "bks_from_davis_network_pct": 90.2,
+        "bks_from_davis_minutes": 7.4,
+        "bks_to_upt_network_pct": 92.6,
+        "bks_to_upt_minutes": 15.9,
+        "bks_from_upt_network_pct": 93.5,
+        "bks_from_upt_minutes": 17.3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.1035924,
+          29.9487584
+        ]
+      },
+      "properties": {
+        "site_id": "B1a",
+        "name": "Rosa F. Keller Library & Community Center",
+        "survey": "Broadmoor",
+        "survey_role": "specific alternative",
+        "map_pin": "Rosa F. Keller Library & Community Center",
+        "survey_url": "https://docs.google.com/forms/d/e/1FAIpQLSf1Nq8glcnayZGNf6TIuT1VvXRLmCdvFPOh3mpEXcE3GfsxOg/viewform",
+        "nearest_active_hub": "Drexel Dr. & Broadway St",
+        "walk_to_hub_m": 1934,
+        "inside_live_service_area": false,
+        "new_occupied_homes_300m": 113,
+        "new_primary_jobs_300m": 23,
+        "est_new_zero_vehicle_homes_300m": 25,
+        "new_occupied_homes_400m": 429,
+        "new_primary_jobs_400m": 134,
+        "est_new_zero_vehicle_homes_400m": 92,
+        "new_occupied_homes_600m": 968,
+        "new_primary_jobs_600m": 435,
+        "est_new_zero_vehicle_homes_600m": 201,
+        "bks_low_stress_line_m": 60,
+        "bks_more_traffic_line_m": 36,
+        "bks_active_hubs_in_15min_cells": 20,
+        "bks_to_davis_network_pct": 86.6,
+        "bks_to_davis_minutes": 9.1,
+        "bks_from_davis_network_pct": 86.2,
+        "bks_from_davis_minutes": 9.1,
+        "bks_to_upt_network_pct": 90.0,
+        "bks_to_upt_minutes": 16.8,
+        "bks_from_upt_network_pct": 91.2,
+        "bks_from_upt_minutes": 18.9
+      }
+    }
+  ],
+  "bike_streets": {
+    "map": "https://www.bikestreets.com/la/new-orleans/",
+    "checked_utc": "2026-12-09 16:09–16:14",
+    "baseline_utc": "2026-12-09T06:17:14Z",
+    "layers": "Straight-line meters from each pin to the published Low-Stress (open network) and More Traffic lines. Bike Streets public network vector tiles at zoom 14.",
+    "tiles_url": "https://bikestreets.com/api/v1/networkdeployment/tile/network/?z={z}&x={x}&y={y}",
+    "routes": "Bike Streets Low-Stress routing group, each direction separately. Shares are percentages of route distance on its curated network. DAVIS = A.L. Davis Park. UPT = Union Passenger Terminal.",
+    "reach": "Distinct active hub points inside routable cells assigned up to 900 seconds in the public 15-Minute Map. Times belong to cell reference points.",
+    "documentation": "https://adamdavies.dev/blue-bikes-station-siting/bike-streets/",
+    "directional_comparisons": "bike-streets-routes.csv",
+    "directional_linework": "bike-streets-segments.geojson"
+  }
+}
