@@ -1,29 +1,85 @@
 ---
 const endpoint = import.meta.env.PUBLIC_TOASTER_ENDPOINT;
 ---
-<section hidden data-listening data-endpoint={endpoint} class="part listening">
- <div class="section-line"><h2>Listening room</h2><button type="button" aria-expanded="false">Open the latest sketch ↓</button></div>
- <div hidden class="players">
-  <iframe hidden data-player title="Play on Spotify" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture"></iframe>
-  <iframe data-editor title="Editable Strudel sketch" loading="lazy"></iframe>
- </div>
+<section id="listening-room" hidden data-listening data-endpoint={endpoint} class="part listening">
+  <div class="section-line">
+    <h2>Listening room</h2>
+    <button type="button" aria-expanded="false" aria-controls="sketch">Open the latest sketch ↓</button>
+  </div>
+  <p data-title hidden></p>
+  <div hidden id="sketch" class="players">
+    <div aria-live="polite">
+      <button type="button" hidden data-update>Load the new sketch and replace edits ↓</button>
+    </div>
+    <iframe hidden data-player title="Play on Spotify" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture"></iframe>
+    <iframe data-editor title="Editable Strudel sketch" loading="lazy"></iframe>
+  </div>
 </section>
+
+<style>
+  [data-title] { font: 1rem/1.5 var(--label); color: var(--muted); overflow-wrap: anywhere; }
+  [data-title], [data-update] { margin-bottom: 1.25rem; }
+</style>
+
 <script>
- import { fetchSketch, renderSketch } from '../../lib/strudel';
- const section=document.querySelector<HTMLElement>('[data-listening]')!;
- const button=section.querySelector('button')!;
- const players=section.querySelector<HTMLElement>('.players')!;
- fetchSketch(section.dataset.endpoint||undefined).then(track=>{
-   if(!track)return
-   section.hidden=false
-   button.onclick=()=>{
-     if(players.hidden)renderSketch(players,track)
-     else{
-       players.hidden=true
-       players.querySelectorAll('iframe').forEach(frame=>frame.removeAttribute('src'))
-     }
-     button.setAttribute('aria-expanded',String(!players.hidden))
-     button.textContent=players.hidden?'Open the latest sketch ↓':'Close the sketch ↑'
-   }
- }).catch(()=>{})
+  import { fetchSketch, renderSketch } from '../../lib/strudel';
+
+  const section = document.querySelector<HTMLElement>('[data-listening]')!;
+  const toggle = section.querySelector<HTMLButtonElement>('[aria-controls]')!;
+  const players = section.querySelector<HTMLElement>('.players')!;
+  const title = section.querySelector<HTMLElement>('[data-title]')!;
+  const update = section.querySelector<HTMLButtonElement>('[data-update]')!;
+  type Sketch = Awaited<ReturnType<typeof fetchSketch>>;
+  let latest: Sketch = null;
+  let opened: Sketch = null;
+
+  function sync() {
+    const track = opened ?? latest;
+    section.hidden = !track;
+    // Toaster puts the song credit in the first comment of its export.
+    const credit = track?.code.match(/^\/\/ "(.+?)"(?: by (.+))?, written out by toaster\r?$/m);
+    title.hidden = !credit;
+    title.textContent = credit ? [credit[1], credit[2]].filter(Boolean).join(' · ') : '';
+    update.hidden = !opened || !latest || (opened.code === latest.code && opened.id === latest.id);
+    toggle.setAttribute('aria-expanded', String(!!opened));
+    toggle.textContent = opened ? 'Close the sketch ↑' : 'Open the latest sketch ↓';
+  }
+
+  function openLatest() {
+    if (!latest) return;
+    opened = latest;
+    renderSketch(players, opened);
+    sync();
+  }
+
+  toggle.onclick = () => {
+    if (!opened) return openLatest();
+    opened = null;
+    players.hidden = true;
+    players.querySelectorAll('iframe').forEach(frame => frame.removeAttribute('src'));
+    sync();
+  };
+  update.onclick = () => {
+    openLatest();
+    toggle.focus({ preventScroll: true });
+  };
+
+  let pending = false;
+  async function refresh() {
+    if (pending || document.hidden) return;
+    pending = true;
+    try {
+      const next = await fetchSketch(section.dataset.endpoint || undefined);
+      if (next?.code === latest?.code && next?.id === latest?.id) return;
+      latest = next;
+      sync();
+    } catch {
+      // Keep the last successful result and retry on the next check.
+    } finally {
+      pending = false;
+    }
+  }
+  void refresh();
+  document.addEventListener('visibilitychange', refresh);
+  window.setInterval(refresh, 15000);
 </script>
