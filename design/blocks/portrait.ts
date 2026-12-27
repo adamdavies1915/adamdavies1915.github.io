@@ -5,11 +5,15 @@ import seal from '../../brand/identity/seal.svg?url'
 import avatar from '../../brand/identity/avatar.svg?url'
 import './portrait.css'
 
-export function marble(){
-  return `<ad-marble>
+export function marbleImages(){
+  return `
     <img class="rose" src="${rose}" alt="Adam Davies wearing his bicycle helmet, in rose marble">
     <img class="black" src="${black}" alt="Adam Davies wearing his bicycle helmet, in black marble">
-  </ad-marble>`
+  `
+}
+
+export function marble(){
+  return `<ad-marble>${marbleImages()}</ad-marble>`
 }
 
 export function portraitSeal(){

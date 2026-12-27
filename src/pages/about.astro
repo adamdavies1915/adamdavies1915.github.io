@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import blackSeal from '../../brand/identity/seal-black.svg?url';
 import seal from '../../brand/identity/seal.svg?url';
 import { siteConfig } from '../data/site';
 ---
@@ -14,6 +15,7 @@ import { siteConfig } from '../data/site';
    <p>I’m also a member of the <a href="https://kreweofvaporwave.com/">Krewe of Vaporwave</a>. And yes, I wore my bike helmet for the bust.</p>
    <div class="inline-links"><a class="tour" href="/cv.pdf">View my CV ↗</a><a href={'mailto:'+siteConfig.email}>Email me →</a></div>
   </article>
-  <img src={seal} width="500" height="500" alt="Adam Davies in a cycling helmet, surrounded by a laurel wreath"/>
+  <img class="black" src={blackSeal} width="500" height="500" alt="Adam Davies in a cycling helmet, surrounded by a laurel wreath"/>
+  <img class="rose" src={seal} width="500" height="500" alt="Adam Davies in a cycling helmet, surrounded by a laurel wreath"/>
  </div>
 </BaseLayout>

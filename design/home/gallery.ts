@@ -1,7 +1,7 @@
 import { escapeText as e, mark } from '../index'
 import { rosette } from '../blocks/stone'
 import { riverfront } from '../blocks/fair'
-import bust from '../../brand/identity/marble-rose.webp?url'
+import { marbleImages } from '../blocks/portrait'
 import './walk.css'
 
 const repeat=(n:number,draw:(i:number)=>string)=>Array.from({length:n},(_,i)=>draw(i)).join('')
@@ -52,7 +52,7 @@ export type Exhibit = { title:string; description:string; href:string; action:st
 export function galleryHTML(projects:Exhibit[],url=(path:string)=>path){
  const rooms=[{
    title:'Adam Davies', text:'I’m a software engineer in New Orleans. My favourite way to find a project is to get on my bike.',
-   visual:`<div class="walk-bust"><img src="${bust}" alt="Adam Davies in a bike helmet, sculpted in rose marble">${plinth}</div>`,
+   visual:`<div class="walk-bust">${marbleImages()}${plinth}</div>`,
    action:'<button class="walk-enter" type="button">Walk into the gallery ↓</button>'
  },...projects.map(item=>{
    const href=e(item.href)

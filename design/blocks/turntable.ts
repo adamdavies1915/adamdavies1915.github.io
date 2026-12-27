@@ -1,4 +1,5 @@
-import views from '../../brand/identity/turntable.webp?url'
+import black from '../../brand/identity/turntable-black.webp?url'
+import rose from '../../brand/identity/turntable.webp?url'
 import './turntable.css'
 
 // A square sheet of 64 renders from the same camera. The first view matches
@@ -7,7 +8,8 @@ export function turntable(host: HTMLElement) {
   const canvas = document.createElement('canvas')
   const pen = canvas.getContext('2d')
   if (!pen) return
-  const sheet = new Image()
+  const theme = host.closest<HTMLElement>('[data-edition]') ?? document.documentElement
+  let sheet: HTMLImageElement | undefined
   const layer = document.createElement('div')
   layer.className = 'turntable'
   const columns = 8
@@ -26,22 +28,36 @@ export function turntable(host: HTMLElement) {
   layer.append(canvas)
 
   function load() {
-    if (sheet.src) return
-    sheet.src = views
-    sheet.decode().then(()=>{
+    const url = theme.dataset.edition === 'day' ? black : rose
+    if (sheet?.getAttribute('src') === url) return
+    const next = new Image()
+    sheet = next
+    ready = false
+    next.src = url
+    next.decode().then(()=>{
+      if (sheet !== next) return
       ready = true
       draw(index)
-    }).catch(()=>layer.remove())
+    }).catch(()=>{
+      if (sheet !== next) return
+      sheet = undefined
+      draw(0)
+    })
   }
+
+  // Only request the other finish when the portrait has already been used.
+  new MutationObserver(()=>{
+    if (sheet) load()
+  }).observe(theme,{attributes:true,attributeFilter:['data-edition']})
 
   function draw(next:number) {
     index = (next % count + count) % count
     canvas.setAttribute('aria-valuenow',String(index))
     canvas.setAttribute('aria-valuetext',index ? Math.round(index * 360 / count)+' degrees from start' : 'Starting pose')
-    if (!ready || !pen) return
+    if (!pen || (index && !ready)) return
     host.classList.toggle('turned',index !== 0)
     pen.clearRect(0,0,512,512)
-    if (!index) return
+    if (!index || !sheet) return
     const edge=sheet.naturalWidth / columns
     pen.drawImage(sheet,(index%columns)*edge,Math.floor(index/columns)*edge,edge,edge,0,0,512,512)
   }

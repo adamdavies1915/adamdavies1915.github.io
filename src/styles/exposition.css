@@ -25,8 +25,6 @@ body{margin:0}
 .foyer{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:2%;padding-block:clamp(30px,3.8vw,70px)}
 .foyer .portrait{width:100%;max-width:min(69vh,640px);justify-self:center}
 .foyer .ad-portico{width:100%}
-.ad[data-edition] .foyer ad-marble .rose{display:block}
-.ad[data-edition] .foyer ad-marble .black{display:none}
 .ad .welcome h1{font-size:min(12.6vw,19.8vh,192px);line-height:.9;letter-spacing:-.06em;margin-left:-.035em}
 .welcome p{font:clamp(19px,1.7vw,26px)/1.5 var(--body);color:var(--muted);max-width:34ch;margin:1.5em 0;text-wrap:pretty}
 .inline-links{gap:clamp(20px,2.6vw,46px);flex-wrap:wrap;font:clamp(14px,1.13vw,18px)/1.5 var(--label)}
@@ -137,3 +135,5 @@ body{margin:0}
 }
 @media(prefers-reduced-motion:reduce){.artwork:hover{transform:none}}
 .intro p{margin:1em auto 0;color:var(--muted)}
+
+.ad[data-edition=day] .biography .rose,.ad[data-edition=night] .biography .black{display:none}
