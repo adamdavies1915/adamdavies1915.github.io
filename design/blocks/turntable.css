@@ -1,0 +1,10 @@
+.turntable{position:absolute;inset:0 0 auto;aspect-ratio:1;z-index:2;user-select:none}
+.turntable canvas{display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y pinch-zoom}
+.turntable canvas:active{cursor:grabbing}
+.turned>img{visibility:hidden}
+.ad .turntable button{position:absolute;bottom:-2%;left:6%;background:none;color:var(--action);padding:8px;border:none;width:44px;height:44px;cursor:pointer}
+.ad .turntable button:last-child{left:auto;right:6%;transform:scaleX(-1)}
+.ad .turntable button:hover{color:var(--accent)}
+.ad .turntable button svg{display:block;width:100%;height:100%}
+@media print{.turntable{display:none}.turned>img{visibility:visible}}
+.ad ad-marble:has(.turntable):focus-within{outline:none}

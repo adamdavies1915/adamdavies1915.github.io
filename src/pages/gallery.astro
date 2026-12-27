@@ -16,6 +16,7 @@ const exhibits=projects.map(({entry,destination,story})=>({
 </BaseLayout>
 <script>
  import { activateWalk } from '../../design/home/gallery';
+ import { turntable } from '../../design/blocks/turntable';
  const walk=document.querySelector<HTMLElement>('.walk')!;
  walk.dataset.edition=document.documentElement.dataset.edition;
  walk.addEventListener('editionchange',()=>{
@@ -23,4 +24,5 @@ const exhibits=projects.map(({entry,destination,story})=>({
    try{localStorage.setItem('theme',walk.dataset.edition==='day'?'light':'dark')}catch{}
  });
  activateWalk(walk);
+ turntable(walk.querySelector<HTMLElement>('.walk-bust')!);
 </script>

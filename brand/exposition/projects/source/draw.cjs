@@ -59,8 +59,8 @@ function print(i,art){
  if(process.argv.includes('--new') && i<4)return
  const w=[900,448,706,850,875,760,737][i]
  save(file+(dark?'-dark':'-light'),title+'. '+summary+' '+desc,bg,
- layer('museum',type('THE PERMANENT EXPOSITION',mono,51,49,516,24,fg,.16)+
- type('NOLA   /   0'+(i+1),mono,749,49,201,24,fg,.12)+line(50,103,950,103,fg,2))+
+ layer('museum',type('THE PERMANENT EXPOSITION',mono,242,49,516,24,fg,.16)+
+ line(50,103,950,103,fg,2))+
  layer('exhibit',clip('stage',rect(0,107,1000,901,fg),art))+
  layer('caption',line(50,1012,950,1012,fg,2)+type(title,roman,500-w/2,1044,w,155,a)+
  type(summary,roman,85,1220,830,38,fg)+line(50,1296,950,1296,fg,2)+
