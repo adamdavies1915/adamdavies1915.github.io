@@ -1,0 +1,14 @@
+.ad ad-marble{display:block;position:relative;aspect-ratio:1}
+.ad ad-marble img,.ad ad-marble iframe{display:block;width:100%;height:100%;border:none}
+.ad ad-marble .black,.ad[data-edition=day] ad-marble .rose{display:none}
+.ad[data-edition=day] ad-marble .black{display:block}
+.ad ad-marble iframe{position:absolute;inset:0;opacity:0;pointer-events:none}
+.ad ad-marble[data-live] iframe{opacity:1;pointer-events:auto}
+.ad ad-marble[data-live]:not(.medal) img{visibility:hidden}
+.ad ad-marble:focus-within{outline:2px solid var(--action);outline-offset:3px}
+.ad .ad-portraits{display:flex;align-items:center;justify-content:center;gap:clamp(32px,6vw,100px);flex-wrap:wrap}
+.ad .ad-portraits .medal{width:min(100%,570px);overflow:hidden}
+.ad .ad-portraits iframe{inset:17.16667% auto auto 13%;width:71.33333%;height:71.33333%;clip-path:circle(48.36% at 51.869% 46.028%)}
+.ad .ad-portrait-files{display:grid;gap:16px}
+.ad .ad-avatars{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.ad .ad-portrait-files a{width:fit-content}

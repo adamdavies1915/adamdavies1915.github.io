@@ -2,111 +2,27 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import 'katex/dist/katex.min.css';
+import { rosette } from '../../../design/blocks/stone';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: { post },
-  }));
+  const posts = await getCollection('blog',({data})=>!data.draft);
+  return posts.map(post=>({params:{slug:post.slug},props:{post}}));
 }
-
-const { post } = Astro.props;
-const { Content } = await post.render();
-
-function formatDate(date: Date): string {
-  return date.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
-}
+const { post }=Astro.props;
+const { Content }=await post.render();
+const { title, subtitle, date, author, image }=post.data;
 ---
-
-<BaseLayout title={post.data.title} description={post.data.subtitle}>
-  <!-- Page header -->
-  <section class="pt-32 pb-8">
-    <div class="container mx-auto px-6">
-      <div class="max-w-3xl mx-auto">
-        <!-- Prompt -->
-        <div class="font-[var(--font-mono)] text-xs text-gray-500 mb-4">
-          <span class="text-[var(--color-terminal-cyan)]">~/blog</span>
-          <span class="text-[var(--color-terminal-green)] mx-1">$</span>
-          cat {post.slug}.md
-        </div>
-
-        <!-- Title -->
-        <h1 class="font-[var(--font-display)] text-4xl md:text-5xl font-bold text-gray-100 mb-4">
-          {post.data.title}
-        </h1>
-
-        <!-- Subtitle -->
-        {post.data.subtitle && (
-          <p class="text-xl text-gray-400 mb-6">{post.data.subtitle}</p>
-        )}
-
-        <!-- Meta -->
-        <div class="flex flex-wrap items-center gap-4 font-[var(--font-mono)] text-sm">
-          <span class="text-[var(--color-terminal-cyan)]">{formatDate(post.data.date)}</span>
-          <span class="text-gray-600">|</span>
-          <span class="text-gray-400">{post.data.author}</span>
-        </div>
-
-        <!-- Tags -->
-        {post.data.tags && (
-          <div class="flex flex-wrap gap-2 mt-4">
-            {post.data.tags.map((tag: string) => (
-              <span class="font-[var(--font-mono)] text-xs px-3 py-1 border border-[var(--color-terminal-cyan)]/40 text-[var(--color-terminal-cyan)]">
-                #{tag}
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured image -->
-  {post.data.image && (
-    <section class="pb-8">
-      <div class="container mx-auto px-6">
-        <div class="max-w-xl mx-auto">
-          <div class="relative">
-            <div class="absolute inset-0 border-3 border-[var(--color-terminal-green)] translate-x-4 translate-y-4 hidden md:block"></div>
-            <Image
-              src={post.data.image}
-              alt={post.data.title}
-              class="relative z-10 w-full"
-            />
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
-
-  <!-- Content -->
-  <section class="pb-24">
-    <div class="container mx-auto px-6">
-      <article class="max-w-3xl mx-auto prose prose-lg prose-invert prose-terminal">
-        <Content />
-      </article>
-    </div>
-  </section>
-
-  <!-- Back link -->
-  <section class="pb-12">
-    <div class="container mx-auto px-6">
-      <div class="max-w-3xl mx-auto">
-        <a
-          href="/blog"
-          class="font-[var(--font-mono)] text-[var(--color-terminal-cyan)] hover:text-[var(--color-terminal-green)] transition-colors inline-flex items-center gap-2"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-          </svg>
-          Back to Blog
-        </a>
-      </div>
-    </div>
-  </section>
+<BaseLayout title={title} description={subtitle}>
+ <article class="wrap essay">
+  <header>
+   <a href="/blog/">← Writing</a>
+   <h1>{title}</h1>
+   <p>{subtitle}</p>
+   <div>{author} · <time datetime={date.toISOString()}>{date.toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})}</time></div>
+  </header>
+  {image && <Image src={image} alt="" class="cover" loading="eager" />}
+  <div class="article-body"><Content /></div>
+  <div class="end-essay"><Fragment set:html={rosette}/><a href="/blog/">More writing →</a></div>
+ </article>
 </BaseLayout>

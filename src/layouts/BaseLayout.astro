@@ -1,79 +1,78 @@
 ---
-import '../styles/global.css';
-import 'katex/dist/katex.min.css';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
+import '../styles/exposition.css';
+import { mark } from '../../design';
+import { riverfront } from '../../design/blocks/fair';
 import { siteConfig } from '../data/site';
+import icon from '../../brand/identity/favicon.svg?url';
+import display from '../../brand/exposition/projects/source/fonts/bodoni-moda.woff2?url';
 
-interface Props {
-  title?: string;
-  description?: string;
-}
-
-const {
-  title = siteConfig.title,
-  description = siteConfig.description,
-} = Astro.props;
-
-const fullTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.title}`;
+interface Props { title?: string; description?: string; gallery?: boolean; }
+const { title, description = 'Adam Davies, a software engineer in New Orleans. Selected work in civic technology, web design and urban transport.', gallery = false } = Astro.props;
+const name = title ? title + ' · Adam Davies' : 'Adam Davies · Software engineer in New Orleans';
+const nav = [['Projects','/projects/'],['Writing','/blog/'],['About','/about/']];
 ---
-
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/png" href="/images/favicon.png" />
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <title>{fullTitle}</title>
-
-    <!-- Theme script (prevents flash) -->
-    <script is:inline>
-      const theme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', theme);
-    </script>
-  </head>
-  <body class="min-h-screen grid-bg">
-    <Header />
-
-    <main>
-      <slot />
-    </main>
-
-    <Footer />
-
-    <!-- Page load animation -->
-    <script>
-      document.body.classList.add('loaded');
-
-      // Scroll animation observer
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-
-      document.querySelectorAll('.animate-on-scroll').forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-          el.classList.add('visible');
-        }
-        observer.observe(el);
-      });
-    </script>
-  </body>
+<html lang="en" class="ad" data-edition="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{name}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" href={icon} type="image/svg+xml" />
+  <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+  <meta property="og:title" content={name} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL('/exposition.png',Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.edition='day'
+    } catch {}
+  </script>
+</head>
+<body>
+  {!gallery && <>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast wrap">
+      <a class="identity" href="/" aria-label="Adam Davies home" set:html={mark}></a>
+      <nav aria-label="Main">
+        {nav.map(([label, href])=><a href={href} aria-current={Astro.url.pathname.startsWith(href)?'page':undefined}>{label}</a>)}
+      </nav>
+      <button type="button" class="palette" aria-label="Switch to light theme">
+        <svg viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <g class="sun"><circle cx="16" cy="16" r="7"/>{Array.from({length:12},(_,i)=><path transform={`rotate(${i*30} 16 16)`} d="M16 1v5"/>)}</g>
+          <path class="moon" d="M26 21A12 12 0 0 1 11 5a12 12 0 1 0 15 16Z"/>
+        </svg>
+      </button>
+    </header>
+  </>}
+  <main id="main"><slot /></main>
+  {!gallery && <footer class="site-foot wrap">
+    <div class="farewell">
+      <h2>Get in touch</h2>
+      <a href={'mailto:'+siteConfig.email}>{siteConfig.email} ↗</a>
+    </div>
+    <div class="quay" set:html={riverfront()}></div>
+    <div class="credits">
+      <span>Adam Davies · New Orleans</span>
+      <a href="/cv.pdf">CV</a>
+      {siteConfig.social.slice(0,2).map(s=><a href={s.link}>{s.name}</a>)}
+      <a href="/gallery/">Gallery walk</a>
+    </div>
+  </footer>}
+  <script>
+    const page=document.documentElement;
+    const toggle=document.querySelector<HTMLButtonElement>('.palette');
+    function setLabel(){
+      toggle?.setAttribute('aria-label',page.dataset.edition==='day'?'Switch to dark theme':'Switch to light theme')
+    }
+    setLabel()
+    toggle?.addEventListener('click',()=>{
+      page.dataset.edition=page.dataset.edition==='day'?'night':'day'
+      try{localStorage.setItem('theme',page.dataset.edition==='day'?'light':'dark')}catch{}
+      setLabel()
+    })
+  </script>
+</body>
 </html>

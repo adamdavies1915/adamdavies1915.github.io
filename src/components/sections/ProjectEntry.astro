@@ -1,0 +1,25 @@
+---
+import type { Project } from '../../data/projects';
+interface Props { project: Project; preview?: boolean }
+const {project:{entry,story,destination}, preview=false}=Astro.props;
+const {title,poster,description,github,website}=entry.data;
+const href=destination || '/projects/#'+entry.slug;
+const {Content}=await entry.render();
+const cta=story?'Read the article':website?.startsWith('/')?'Explore the study':'Visit the site';
+---
+<article id={entry.slug} class:list={['print',{'full-print':!preview}]}>
+ {poster && <a class="artwork" href={href} aria-label={title+' · '+cta}>
+  {(['dark','light'] as const).map(mode=>
+    <img class={mode} src={poster[mode].src} alt={poster.alt} width="420" height="594" loading="lazy" />)}
+ </a>}
+ {preview ? <a class="print-label" href={href}><span><span class="sr-only">{title}. </span>{description}</span><span aria-hidden="true">↗</span></a> :
+  <div>
+   <h2>{title}</h2>
+   <div class="project-copy"><Content /></div>
+   {!entry.body?.trim() && <p>{description}</p>}
+   <div class="inline-links">
+    {destination && <a href={href}>{cta} ↗</a>}
+    {github && github!==href && <a href={github}>Source code ↗</a>}
+   </div>
+  </div>}
+</article>

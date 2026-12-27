@@ -1,0 +1,29 @@
+---
+const endpoint = import.meta.env.PUBLIC_TOASTER_ENDPOINT;
+---
+<section hidden data-listening data-endpoint={endpoint} class="part listening">
+ <div class="section-line"><h2>Listening room</h2><button type="button" aria-expanded="false">Open the latest sketch ↓</button></div>
+ <div hidden class="players">
+  <iframe hidden data-player title="Play on Spotify" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture"></iframe>
+  <iframe data-editor title="Editable Strudel sketch" loading="lazy"></iframe>
+ </div>
+</section>
+<script>
+ import { fetchSketch, renderSketch } from '../../lib/strudel';
+ const section=document.querySelector<HTMLElement>('[data-listening]')!;
+ const button=section.querySelector('button')!;
+ const players=section.querySelector<HTMLElement>('.players')!;
+ fetchSketch(section.dataset.endpoint||undefined).then(track=>{
+   if(!track)return
+   section.hidden=false
+   button.onclick=()=>{
+     if(players.hidden)renderSketch(players,track)
+     else{
+       players.hidden=true
+       players.querySelectorAll('iframe').forEach(frame=>frame.removeAttribute('src'))
+     }
+     button.setAttribute('aria-expanded',String(!players.hidden))
+     button.textContent=players.hidden?'Open the latest sketch ↓':'Close the sketch ↑'
+   }
+ }).catch(()=>{})
+</script>

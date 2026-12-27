@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects } from '../data/projects';
+import { galleryHTML } from '../../design/home/gallery';
+
+const projects=(await getProjects()).filter(({entry})=>entry.data.collection==='permanent');
+const exhibits=projects.map(({entry,destination,story})=>({
+  title:entry.data.title,description:entry.data.description,
+  dark:entry.data.poster?.dark.src,light:entry.data.poster?.light.src,
+  href:destination || '/projects/#'+entry.slug,
+  action:story?'Read the article':entry.data.website?.startsWith('/')?'Explore the study':destination?'Visit the site':'Project notes'
+}));
+---
+<BaseLayout title="Gallery walk" gallery>
+ <div class="ad walk" set:html={galleryHTML(exhibits)}></div>
+</BaseLayout>
+<script>
+ import { activateWalk } from '../../design/home/gallery';
+ const walk=document.querySelector<HTMLElement>('.walk')!;
+ walk.dataset.edition=document.documentElement.dataset.edition;
+ walk.addEventListener('editionchange',()=>{
+   document.documentElement.dataset.edition=walk.dataset.edition;
+   try{localStorage.setItem('theme',walk.dataset.edition==='day'?'light':'dark')}catch{}
+ });
+ activateWalk(walk);
+</script>

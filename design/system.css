@@ -1,0 +1,44 @@
+@font-face{font-family:Exposition;src:url('../brand/exposition/projects/source/fonts/bodoni-moda.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Survey;src:url('../brand/exposition/projects/source/fonts/ibm-plex-mono.woff2') format('woff2');font-display:swap}
+
+.ad{
+  --display:Exposition,Georgia,serif;
+  --label:Survey,monospace;
+  --body:Arial,sans-serif;
+  --unit:4px;
+  --gutter:clamp(16px,4vw,64px);
+  --measure:62ch;
+  --tempo:180ms;
+  font:17px/1.55 var(--body);
+  background:var(--paper);color:var(--text);
+}
+.ad,.ad [data-edition=night]{
+  --paper:#071f23;--text:#f6eedb;--muted:#bbcec7;--action:#85efcd;--accent:#ffa16d;--rule:#537673;
+}
+[data-theme=light] .ad.exposition,.ad[data-edition=day],.ad [data-edition=day]{
+  --paper:#f7efdd;--text:#102e31;--muted:#405c56;--action:#006459;--accent:#a63d1c;--rule:#869e92;
+}
+.ad[data-edition=ink],.ad [data-edition=ink]{
+  --paper:#fff;--text:#141414;--muted:#333;--action:#141414;--accent:#303030;--rule:#888;
+}
+.ad *,.ad *::before,.ad *::after,.ad{box-sizing:border-box}
+.ad :where(h1,h2,h3,p,figure){margin:0}
+.ad :where(h1,h2,h3){font:normal 2rem/1.08 var(--display);letter-spacing:-.035em}
+.ad h1{font-size:clamp(42px,6vw,104px)}
+.ad p{max-width:var(--measure)}
+.ad a{color:var(--action);text-underline-offset:.25em}
+.ad a:hover{color:var(--accent)}
+.ad :focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.ad .label{font:12px/1.45 var(--label);text-transform:uppercase;letter-spacing:.095em;color:var(--action)}
+.ad .mark{width:5rem;height:auto;display:block;fill:currentColor}
+.ad .act{background:var(--action);color:var(--paper);border:1px solid var(--action);padding:12px 20px;font:14px/1.5 var(--label);cursor:pointer;transition:background var(--tempo),color var(--tempo)}
+.ad .act[data-kind=outline]{background:transparent;color:var(--action)}
+.ad .act:enabled:hover{background:var(--text);color:var(--paper)}
+.ad .act:disabled{opacity:.5;cursor:not-allowed}
+.ad .divider{width:100%;display:flex;gap:16px;align-items:center;justify-content:space-between;border-block:1px solid var(--rule);padding-block:14px}
+.ad .divider span:last-child{color:var(--muted);text-align:right}
+.ad .instrument{display:block;color:var(--action);width:100%;height:auto}
+.ad .plate{display:block;max-width:100%;height:auto;aspect-ratio:420/594}
+.ad .plate-link{display:inline-block;max-width:100%;transition:transform var(--tempo)}
+.ad .plate-link:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){.ad{--tempo:0s}.ad .plate-link:hover{transform:none}}

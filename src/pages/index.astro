@@ -1,24 +1,26 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/sections/Hero.astro';
-import CargoBike from '../components/effects/CargoBike.astro';
-import BlogPreview from '../components/sections/BlogPreview.astro';
 import ProjectsPreview from '../components/sections/ProjectsPreview.astro';
-import { getCollection } from 'astro:content';
-import { fetchGitHubProjects } from '../lib/github';
-
-const posts = await getCollection('blog', ({ data }) => !data.draft);
-const recentPosts = posts
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-
-// Fetch projects from GitHub
-const projects = await fetchGitHubProjects('adamdavies1915', 'sideproject');
+import Writing from '../components/sections/Writing.astro';
+import LastPlayed from '../components/sections/LastPlayed.astro';
+import { portico, frieze, rosette } from '../../design/blocks/stone';
 ---
-
 <BaseLayout>
-  <Hero />
-  <CargoBike />
-  <ProjectsPreview projects={projects.slice(0, 4)} />
-  <BlogPreview posts={recentPosts} />
+ <div class="wrap">
+  <section class="foyer">
+    <div class="welcome">
+      <h1>Adam <br/>Davies</h1>
+      <p>I’m a software engineer in New Orleans. My favourite way to find a project is to get on my bike.</p>
+      <div class="inline-links"><a class="tour" href="/gallery/">Walk the gallery <span>→</span></a><a href="#work">See the work ↓</a></div>
+    </div>
+    <div class="portrait" set:html={portico()}></div>
+  </section>
+  <div class="ornament" aria-hidden="true"><Fragment set:html={frieze('Meander')}/><Fragment set:html={rosette}/><Fragment set:html={frieze('Meander')}/></div>
+  <ProjectsPreview/>
+  <section class="part">
+    <div class="section-line"><h2>Writing</h2><a href="/blog/">All essays →</a></div>
+    <Writing />
+  </section>
+  <LastPlayed />
+ </div>
 </BaseLayout>

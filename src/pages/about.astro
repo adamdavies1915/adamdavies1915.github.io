@@ -1,75 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Button from '../components/ui/Button.astro';
-import TerminalWindow from '../components/terminal/TerminalWindow.astro';
+import seal from '../../brand/identity/seal.svg?url';
 import { siteConfig } from '../data/site';
 ---
-
-<BaseLayout title="About" description="Learn more about Adam Davies - Full Stack Software Engineer">
-  <!-- Page header -->
-  <section class="pt-32 pb-16">
-    <div class="container mx-auto px-6">
-      <div class="font-[var(--font-mono)] text-xs text-gray-500 mb-3">
-        <span class="text-[var(--color-terminal-cyan)]">~/about</span>
-        <span class="text-[var(--color-terminal-green)] mx-1">$</span>
-        cat README.md
-      </div>
-      <h1 class="font-[var(--font-display)] text-5xl font-bold text-gray-100">
-        About <span class="text-[var(--color-terminal-green)]">Me</span>
-      </h1>
-    </div>
-  </section>
-
-  <!-- Main content -->
-  <section class="pb-24">
-    <div class="container mx-auto px-6">
-      <div class="grid lg:grid-cols-3 gap-12">
-        <!-- Bio column -->
-        <div class="lg:col-span-2 space-y-12">
-          <div class="prose prose-lg prose-invert max-w-none animate-on-scroll">
-            {siteConfig.aboutContent.split('\n\n').map((paragraph) => (
-              <p class="text-gray-300 leading-relaxed">{paragraph}</p>
-            ))}
-          </div>
-
-        <!-- Sidebar -->
-        <div class="space-y-6">
-          <!-- CV Download -->
-          <div class="animate-on-scroll" style="animation-delay: 0.1s;">
-            <Button href="/cv.pdf" variant="primary" class="w-full" external>
-              Download CV
-            </Button>
-          </div>
-
-          <!-- Skills -->
-          <div class="animate-on-scroll" style="animation-delay: 0.2s;">
-            <h3 class="font-[var(--font-display)] font-bold text-gray-100 mb-3">Skills</h3>
-            <div class="flex flex-wrap gap-2">
-              {siteConfig.skills.map((skill) => (
-                <span class="font-[var(--font-mono)] text-xs px-3 py-1 border border-[var(--color-terminal-green)]/40 text-[var(--color-terminal-green)]">
-                  {skill.name}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <!-- Contact -->
-          <div class="animate-on-scroll" style="animation-delay: 0.3s;">
-            <TerminalWindow title="contact.sh">
-              <div class="space-y-3 text-sm">
-                <div>
-                  <span class="text-gray-500">email</span>
-                  <p class="text-[var(--color-terminal-cyan)]">{siteConfig.email}</p>
-                </div>
-                <div>
-                  <span class="text-gray-500">location</span>
-                  <p class="text-[var(--color-terminal-cyan)]">{siteConfig.location}</p>
-                </div>
-              </div>
-            </TerminalWindow>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<BaseLayout title="About">
+ <div class="wrap biography">
+  <article>
+   <h1>About me</h1>
+   <p>I’m Adam Davies, a software engineer based in New Orleans. I work at Second Nature. Before that, I built software for traders, insurers and restaurants.</p>
+   <p>My wife and I chose New Orleans together. One of my favourite things about living here is that almost everything I want to do is within half an hour by bike.</p>
+   <p>I serve on the board of <a href="https://bikeeasy.org/">Bike Easy</a>. For me, a bike means freedom. It can get you to work, to class, to the shops or to a parade. A big part of my work outside the office is figuring out what makes those trips easier.</p>
+   <p>Sometimes that means <a href="/blog/bumpy-roads/">measuring the bumps in a street</a>. Sometimes it means giving a small team a few more hours back. I’m interested in how much a civic hacker can do with AI, and in the questions that still need somebody to go outside and look.</p>
+   <p>I’m also a member of the <a href="https://kreweofvaporwave.com/">Krewe of Vaporwave</a>. And yes, I wore my bike helmet for the bust.</p>
+   <div class="inline-links"><a class="tour" href="/cv.pdf">View my CV ↗</a><a href={'mailto:'+siteConfig.email}>Email me →</a></div>
+  </article>
+  <img src={seal} width="500" height="500" alt="Adam Davies in a cycling helmet, surrounded by a laurel wreath"/>
+ </div>
 </BaseLayout>

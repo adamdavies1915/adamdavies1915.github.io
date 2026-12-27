@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+const posts=(await getCollection('blog', ({data})=>!data.draft))
+ .sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+---
+<div class="writing-list">
+ {posts.map(({slug,data})=>
+  <a href={'/blog/'+slug+'/'}>
+   <time datetime={data.date.toISOString()}>{data.date.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time>
+   <span><strong>{data.title}</strong><span>{data.subtitle}</span></span><span aria-hidden="true">↗</span>
+  </a>)}
+</div>
